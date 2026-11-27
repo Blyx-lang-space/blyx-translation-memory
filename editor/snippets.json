@@ -1,0 +1,27 @@
+{
+  "translation_memory_start": {
+    "prefix": "translation_memory_start",
+    "body": "translation_memory_start()",
+    "description": "Translation Memory \u00b7 Associate one segment revision with a translation candidate and reject stale approval after source edits."
+  },
+  "translation_memory_step": {
+    "prefix": "translation_memory_step",
+    "body": "translation_memory_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Translation Memory \u00b7 Associate one segment revision with a translation candidate and reject stale approval after source edits."
+  },
+  "translation_memory_command": {
+    "prefix": "translation_memory_command",
+    "body": "translation_memory_command(${1:snapshot})",
+    "description": "Translation Memory \u00b7 Associate one segment revision with a translation candidate and reject stale approval after source edits."
+  },
+  "translation_memory_replay": {
+    "prefix": "translation_memory_replay",
+    "body": "translation_memory_replay(${1:events}, ${2:values})",
+    "description": "Translation Memory \u00b7 Associate one segment revision with a translation candidate and reject stale approval after source edits."
+  },
+  "Import translation_memory": {
+    "prefix": "use_translation_memory",
+    "body": "use vendor::translation_memory::translation_memory;",
+    "description": "Import the installed Translation Memory module"
+  }
+}

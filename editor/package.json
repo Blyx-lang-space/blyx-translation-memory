@@ -1,0 +1,28 @@
+{
+  "name": "blyx-translation-memory",
+  "displayName": "Translation Memory for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Associate one segment revision with a translation candidate and reject stale approval after source edits.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/translation_memory.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-translation-memory.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
