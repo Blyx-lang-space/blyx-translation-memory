@@ -1,10 +1,12 @@
 # Translation Memory
 
-![Package logo](vendor/translation_memory/assets/logo.png)
+![Temminck's tragopan male](vendor/translation_memory/assets/logo.png)
 
 Associate one segment revision with a translation candidate and reject stale approval after source edits.
 
-Document production and accessibility · framework · 0.1.1
+Document production and accessibility · framework · 0.1.2
+
+Framework bird: Temminck's tragopan male.
 
 ## Drive the workflow
 
@@ -38,10 +40,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo translation_memory@0.1.1
+nest demo translation_memory@0.1.2
 blyxc native-run translation_memory-demo/main.blyx
 ```
 
-Install with `nest add translation_memory@0.1.1` and import `vendor::translation_memory::translation_memory`.
+Install with `nest add translation_memory@0.1.2` and import `vendor::translation_memory::translation_memory`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)

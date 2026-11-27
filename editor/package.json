@@ -2,7 +2,7 @@
   "name": "blyx-translation-memory",
   "displayName": "Translation Memory for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Associate one segment revision with a translation candidate and reject stale approval after source edits.",
   "license": "MIT",
   "engines": {
