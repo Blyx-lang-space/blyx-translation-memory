@@ -8,6 +8,9 @@ Document production and accessibility · framework · 0.1.2
 
 Framework bird: Temminck's tragopan male.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-translation-memory](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-translation-memory.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-translation-memory)
+
 ## Drive the workflow
 
 Start with `translation_memory_start()`. For each event call `translation_memory_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `translation_memory_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
