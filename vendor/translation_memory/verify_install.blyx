@@ -1,0 +1,14 @@
+use std::cli;
+use std::text;
+use verification;
+
+fn main() {
+    let failed = translation_memory_verify_install();
+    if failed != 0 {
+        stderr_line("translation_memory: installation check failed");
+        stderr_line(int_text(failed));
+        stderr_line(translation_memory_check_name(failed));
+        process_exit(1);
+    }
+    println!("translation_memory: installation checks passed");
+}

@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use translation_memory;
+
+pub fn translation_memory_verify_install() -> i64 {
+    let mut state = translation_memory_start();
+    state = translation_memory_step(state, "source", 4.0);
+    if (translation_memory_command(state)) != "find_match" { return 1; }
+    state = translation_memory_step(state, "hit", 4.0);
+    if (translation_memory_command(state)) != "present_match" { return 2; }
+    state = translation_memory_step(state, "edit", 5.0);
+    if (translation_memory_command(state)) != "invalidate_candidate" { return 3; }
+    state = translation_memory_step(state, "miss", 0.0);
+    if (translation_memory_command(state)) != "request_translation" { return 4; }
+    state = translation_memory_step(state, "ready", 5.0);
+    if (translation_memory_command(state)) != "present_draft" { return 5; }
+    state = translation_memory_step(state, "accept", 5.0);
+    if (translation_memory_command(state)) != "store_translation" { return 6; }
+    if (len(translation_memory_step([], "bad", 0.0))) != 0 { return 7; }
+    if (translation_memory_command(translation_memory_step(translation_memory_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(translation_memory_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "source");
+    events = args_push(events, "hit");
+    events = args_push(events, "edit");
+    events = args_push(events, "miss");
+    events = args_push(events, "ready");
+    events = args_push(events, "accept");
+    if (translation_memory_command(translation_memory_replay(events, [4, 4, 5, 0, 5, 5]))) != "store_translation" { return 10; }
+    let branch_0 = translation_memory_step([0, 0, 0], "source", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && translation_memory_command(branch_0) == "find_match") != true { return 11; }
+    let branch_1 = translation_memory_step([1, 0, 0], "hit", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && translation_memory_command(branch_1) == "present_match") != true { return 12; }
+    let branch_2 = translation_memory_step([1, 0, 0], "miss", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && translation_memory_command(branch_2) == "request_translation") != true { return 13; }
+    let branch_3 = translation_memory_step([3, 0, 0], "ready", 0.0);
+    if (at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && translation_memory_command(branch_3) == "present_draft") != true { return 14; }
+    let branch_4 = translation_memory_step([2, 0, 0], "edit", 1.0);
+    if (at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && translation_memory_command(branch_4) == "invalidate_candidate") != true { return 15; }
+    let branch_5 = translation_memory_step([2, 0, 0], "accept", 0.0);
+    if (at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && translation_memory_command(branch_5) == "store_translation") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn translation_memory_check_name(code: i64) -> str {
+    if code == 1 { return "source 4.0: find_match"; }
+    if code == 2 { return "hit 4.0: present_match"; }
+    if code == 3 { return "edit 5.0: invalidate_candidate"; }
+    if code == 4 { return "miss 0.0: request_translation"; }
+    if code == 5 { return "ready 5.0: present_draft"; }
+    if code == 6 { return "accept 5.0: store_translation"; }
+    if code == 7 { return "len(translation_memory_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "translation_memory_command(translation_memory_step(translation_memory_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(translation_memory_replay(args_new(), [1]))"; }
+    if code == 10 { return "translation_memory_command(translation_memory_replay(events, [4, 4, 5, 0, 5, 5]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && translation_memory_command(branch_0) == \"find_match\""; }
+    if code == 12 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && translation_memory_command(branch_1) == \"present_match\""; }
+    if code == 13 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && translation_memory_command(branch_2) == \"request_translation\""; }
+    if code == 14 { return "at(branch_3, 0) == 2.0 && at(branch_3, 1) == 0.0 && translation_memory_command(branch_3) == \"present_draft\""; }
+    if code == 15 { return "at(branch_4, 0) == 1.0 && at(branch_4, 1) == 1.0 && translation_memory_command(branch_4) == \"invalidate_candidate\""; }
+    if code == 16 { return "at(branch_5, 0) == 4.0 && at(branch_5, 1) == 0.0 && translation_memory_command(branch_5) == \"store_translation\""; }
+    ""
+}
